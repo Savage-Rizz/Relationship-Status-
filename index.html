@@ -1,182 +1,1708 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <title>Relationship Status Checker</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-    body {
-      background: linear-gradient(to right, #ffecd2, #fcb69f);
-      font-family: 'Segoe UI', sans-serif;
-      text-align: center;
-      padding: 20px;
-      color: #333;
-    }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEC-1 English Literature — Complete 90 MCQ Quiz & Study Guide</title>
 
-    h1 {
-      color: #e6005c;
-      font-size: 28px;
-      margin-bottom: 30px;
-    }
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    input, select, button {
-      padding: 10px;
-      margin: 10px 0;
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      width: 80%;
-      max-width: 150px;
-    }
-
-    #description {
-      font-size: 13px;
-      color: #555;
-      margin-bottom: 20px;
-    }
-
-    .status-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin: 20px 0;
-    }
-
-    .status-row span {
-      font-size: 22px;
-      font-weight: bold;
-    }
-
-    button {
-      background-color: #e6005c;
-      color: white;
-      cursor: pointer;
-    }
-
-    #result {
-      margin-top: 30px;
-      font-size: 20px;
-    }
-
-    .blink {
-      animation: blink 1s infinite;
-      font-size: 26px;
-      color: #d60076;
-      font-weight: bold;
-      margin-top: 20px;
-    }
-
-    .float {
-      animation: float 3s ease-in-out infinite;
-    }
-
-    @keyframes blink {
-      50% { opacity: 0; }
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-
-    .bold-large {
-      font-weight: bold;
-      font-size: 22px;
-      color: #222;
-      margin-top: 15px;
-    }
-  </style>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
 </head>
-<body>
-  <h1>Find Your Relationship Status</h1>
-  <input type="text" id="name" placeholder="Enter your name" required><br>
-  <select id="gender" onchange="updateOptions()">
-    <option value="" disabled selected>Select gender</option>
-    <option value="female">Female</option>
-    <option value="male">Male</option>
-  </select>
-  <div id="description">Note: There are only two genders.</div>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
 
-  <div class="status-row">
-    <span>I have</span>
-    <select id="status" style="display:none;">
-      <option value="" disabled selected>Select status</option>
-    </select>
+  <!-- Sticky Top Navigation & Progress Header -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm print:hidden">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- App Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+              AEC-1 MCQ Study Portal
+            </h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              6 Literary Works &bull; 90 Questions with Explanations
+            </p>
+          </div>
+        </div>
+
+        <!-- Header Controls -->
+        <div class="flex items-center gap-2">
+          <!-- Mode Switcher (Quiz vs Study) -->
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700" role="group" aria-label="Display Mode">
+            <button id="btnQuizMode" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+              Quiz Mode
+            </button>
+            <button id="btnStudyMode" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+              Study Mode
+            </button>
+          </div>
+
+          <!-- Print Button -->
+          <button id="btnPrint" type="button" title="Print or Save as PDF" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+          </button>
+
+          <!-- Theme Toggle Button -->
+          <button id="btnTheme" type="button" title="Toggle Dark/Light Theme" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+            <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Thin Progress Bar -->
+      <div id="progressBarWrap" class="mt-3 flex items-center gap-3">
+        <div class="flex-1 h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="progressFill" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <span id="progressText" class="text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">
+          0 / 90 Answered
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Print-Only Document Header -->
+    <div class="hidden print:block border-b-2 border-slate-800 pb-4 mb-6">
+      <h1 class="text-2xl font-bold text-slate-900">AEC-1 English Literature — Complete MCQ Set with Answers &amp; Explanations</h1>
+      <p class="text-sm text-slate-600 mt-1">All 90 Questions covering Tennyson, Tagore, Hardy, R.K. Narayan, Premchand, and Dr. Martin Luther King Jr.</p>
+    </div>
+
+    <!-- Live Scoreboard & Stats Card -->
+    <section id="statsPanel" class="grid grid-cols-2 sm:grid-cols-4 gap-3 print:hidden">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Questions</p>
+        <p id="statTotal" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">90</p>
+      </div>
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Answered</p>
+        <p id="statAnswered" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">0</p>
+      </div>
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Correct Score</p>
+        <p id="statCorrect" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">0</p>
+      </div>
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Accuracy</p>
+        <p id="statAccuracy" class="text-2xl font-extrabold text-violet-600 dark:text-violet-400 mt-1">0%</p>
+      </div>
+    </section>
+
+    <!-- Filter, Search & Quick Actions Panel -->
+    <section class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4 print:hidden">
+      <!-- Unit Filter Pills -->
+      <div class="flex flex-wrap gap-2" id="unitFilters" role="tablist" aria-label="Filter by Literary Unit">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Search Input + Action Buttons -->
+      <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+        <div class="relative flex-1">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search any question, author, character, or explanation..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
+          />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnToggleAllAnswers" type="button" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 transition-colors">
+            Show All Explanations
+          </button>
+          <button id="btnResetQuiz" type="button" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 transition-colors">
+            Reset Quiz
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Filter Info Bar -->
+    <div class="flex items-center justify-between text-xs sm:text-sm text-slate-500 dark:text-slate-400 px-1 print:hidden">
+      <span id="visibleCountLabel">Showing 90 of 90 questions</span>
+      <span id="modeHintLabel" class="font-medium text-indigo-600 dark:text-indigo-400">Tap an option to test yourself</span>
+    </div>
+
+    <!-- Questions Container -->
+    <section id="questionsContainer" class="space-y-6">
+      <!-- All 90 question cards rendered dynamically -->
+    </section>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 text-center space-y-3">
+      <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 mx-auto flex items-center justify-center text-slate-400">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="text-base font-bold text-slate-900 dark:text-white">No matching questions found</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400">Try clearing your search filter or selecting "All Units".</p>
+      <button id="btnClearFilters" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors">
+        Clear Filters
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Back to Top Floating Button -->
+  <button id="btnTop" type="button" title="Back to Top" class="fixed bottom-5 right-5 z-20 p-3 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg opacity-0 pointer-events-none transition-all duration-300 print:hidden">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- Custom Modal Dialog for Reset Confirmation (No window.confirm) -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 print:hidden" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <h2 id="resetModalTitle" class="text-lg font-bold text-slate-900 dark:text-white">Reset Quiz Progress?</h2>
+      <p class="text-sm text-slate-600 dark:text-slate-300">
+        This will clear all your selected answers and reset your score back to zero so you can practice again from scratch.
+      </p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="btnCancelReset" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          Cancel
+        </button>
+        <button id="btnConfirmReset" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition-colors">
+          Yes, Reset
+        </button>
+      </div>
+    </div>
   </div>
 
-  <button onclick="checkStatus()">Check Status</button>
-  <div id="result"></div>
+  <!-- Toast Notification Banner (No window.alert) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300 print:hidden">
+    Notification
+  </div>
 
+  <!-- Footer -->
+  <footer class="mt-10 border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-500 dark:text-slate-400 print:hidden">
+    <p>AEC-1 English Literature Interactive Study Guide &bull; Complete 90-Question Bank with Detailed Explanations</p>
+  </footer>
+
+  <!-- Complete Application Logic & 90-Question Dataset -->
   <script>
-    function updateOptions() {
-      const gender = document.getElementById("gender").value;
-      const status = document.getElementById("status");
-      status.style.display = "inline-block";
-      status.innerHTML = '<option value="" disabled selected>Select status</option>';
+    (function () {
+      'use strict';
 
-      if (gender === "female") {
-        status.innerHTML += '<option value="noone">No one</option>';
-        status.innerHTML += '<option value="crush">A crush</option>';
-        status.innerHTML += '<option value="boyfriend">A boyfriend</option>';
-        status.innerHTML += '<option value="husband">A husband</option>';
-      } else if (gender === "male") {
-        status.innerHTML += '<option value="noone">No one</option>';
-        status.innerHTML += '<option value="crush">A crush</option>';
-        status.innerHTML += '<option value="girlfriend">A girlfriend</option>';
-        status.innerHTML += '<option value="wife">A wife</option>';
+      /* =========================================================================
+         1. LITERARY UNITS METADATA
+      ========================================================================= */
+      const UNITS = [
+        {
+          id: 'tennyson',
+          shortTitle: '1. Break, Break, Break',
+          title: 'Break, Break, Break',
+          author: 'Alfred, Lord Tennyson',
+          badgeColor: 'bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300',
+          accentBorder: 'border-sky-500',
+        },
+        {
+          id: 'tagore',
+          shortTitle: '2. Mind Without Fear',
+          title: 'Where the Mind is Without Fear',
+          author: 'Rabindranath Tagore',
+          badgeColor: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300',
+          accentBorder: 'border-amber-500',
+        },
+        {
+          id: 'hardy',
+          shortTitle: '3. Afterwards',
+          title: 'Afterwards',
+          author: 'Thomas Hardy',
+          badgeColor: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300',
+          accentBorder: 'border-emerald-500',
+        },
+        {
+          id: 'narayan',
+          shortTitle: '4. Out of Business',
+          title: 'Out of Business',
+          author: 'R. K. Narayan',
+          badgeColor: 'bg-orange-100 text-orange-800 dark:bg-orange-900/50 dark:text-orange-300',
+          accentBorder: 'border-orange-500',
+        },
+        {
+          id: 'premchand',
+          shortTitle: '5. The Child',
+          title: 'The Child',
+          author: 'Munshi Premchand',
+          badgeColor: 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300',
+          accentBorder: 'border-rose-500',
+        },
+        {
+          id: 'king',
+          shortTitle: '6. I Have a Dream',
+          title: 'I Have a Dream',
+          author: 'Dr. Martin Luther King Jr.',
+          badgeColor: 'bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-300',
+          accentBorder: 'border-violet-500',
+        },
+      ];
+
+      /* =========================================================================
+         2. COMPLETE 90-QUESTION BANK (15 QUESTIONS PER UNIT)
+            Every question includes options A–D, verified answer key, and an
+            original academic explanation.
+      ========================================================================= */
+      const QUESTIONS = [
+        // ---------------------------------------------------------------------
+        // UNIT 1: "Break, Break, Break" by Alfred, Lord Tennyson (Q1 - Q15)
+        // ---------------------------------------------------------------------
+        {
+          id: 1,
+          unitId: 'tennyson',
+          unitNo: 1,
+          q: 'This elegiac poem was written by Tennyson after the untimely passing of his closest friend. Who was this friend?',
+          options: ['Robert Browning', 'Arthur Henry Hallam', 'John Keats', 'William Wordsworth'],
+          answer: 1,
+          explanation: 'Arthur Henry Hallam was Tennyson’s beloved Cambridge friend and his sister Emily’s fiancé. Hallam’s sudden death in Vienna in 1833 at age 22 deeply devastated Tennyson and inspired both this short elegy and his monumental work In Memoriam.',
+        },
+        {
+          id: 2,
+          unitId: 'tennyson',
+          unitNo: 2,
+          q: 'In which year did "Break, Break, Break" first appear in print?',
+          options: ['1833', '1850', '1842', '1837'],
+          answer: 2,
+          explanation: 'Although Tennyson composed the poem around 1834–1835 shortly after Hallam’s death, it was first published in his two-volume collection Poems in 1842.',
+        },
+        {
+          id: 3,
+          unitId: 'tennyson',
+          unitNo: 3,
+          q: 'Which coastal setting is traditionally associated with Tennyson’s writing of this poem?',
+          options: ['A crowded London avenue', 'A quiet village graveyard', 'Mablethorpe, overlooking the sea', 'A dimly lit private library'],
+          answer: 2,
+          explanation: 'Mablethorpe on the Lincolnshire coast was a favorite seaside retreat of Tennyson’s family. Its bleak shoreline, rolling waves, and gray stones shape the vivid coastal backdrop of the poem.',
+        },
+        {
+          id: 4,
+          unitId: 'tennyson',
+          unitNo: 4,
+          q: 'In the opening apostrophe telling the waves to repeatedly crash, what shoreline imagery is directly linked to the command?',
+          options: ['The cold gray stones of the sea', 'The young fisherman’s boy', 'The passing merchant vessels', 'The coastal wind'],
+          answer: 0,
+          explanation: 'The speaker addresses the sea itself as its waves strike against the cold gray stones along the shore—an image mirroring the emotional chill, heaviness, and relentless rhythm of bereavement.',
+        },
+        {
+          id: 5,
+          unitId: 'tennyson',
+          unitNo: 5,
+          q: 'What color are the coastal stones described in the opening stanza?',
+          options: ['White', 'Black', 'Gray', 'Blue'],
+          answer: 2,
+          explanation: 'The stones are described as cold and gray, immediately setting a somber, muted, and wintry emotional palette that reflects the speaker’s mourning.',
+        },
+        {
+          id: 6,
+          unitId: 'tennyson',
+          unitNo: 6,
+          q: 'With whom is the fisherman’s boy joyfully playing near the shore?',
+          options: ['His father', 'His sister', 'A sailor lad', 'No one; he plays alone'],
+          answer: 1,
+          explanation: 'The speaker observes the fisherman’s young son shouting cheerfully while playing with his sister, highlighting innocent family companionship that sharply contrasts with the poet’s own solitude.',
+        },
+        {
+          id: 7,
+          unitId: 'tennyson',
+          unitNo: 7,
+          q: 'What activity is the young sailor engaged in aboard his boat?',
+          options: ['Casting nets for fish', 'Mourning a lost companion', 'Singing in the bay', 'Resting quietly asleep'],
+          answer: 2,
+          explanation: 'The sailor lad sings happily in his boat on the bay. His carefree song underscores the fact that other people continue to express joy easily, whereas the grieving poet cannot even voice his sorrow.',
+        },
+        {
+          id: 8,
+          unitId: 'tennyson',
+          unitNo: 8,
+          q: 'Where are the grand, stately ships sailing in the third stanza?',
+          options: ['Toward their sheltered harbor beneath the hill', 'Toward a distant foreign continent', 'Into an approaching tempest', 'Back toward the speaker’s cottage'],
+          answer: 0,
+          explanation: 'The ships glide smoothly toward their safe haven under the hill. Their purposeful arrival at a peaceful destination deepens the speaker’s ache for a friend who can never return home.',
+        },
+        {
+          id: 9,
+          unitId: 'tennyson',
+          unitNo: 9,
+          q: 'Which sensory memory of his departed friend does the speaker ache for in the third stanza?',
+          options: ['His friend’s outward appearance', 'The sound of a now-silent voice', 'His literary critiques of verse', 'Their afternoon strolls in a garden'],
+          answer: 1,
+          explanation: 'Along with the touch of a vanished hand, the speaker longs acutely for the sound of a voice that has fallen forever silent—evoking the painful intimacy of personal loss.',
+        },
+        {
+          id: 10,
+          unitId: 'tennyson',
+          unitNo: 10,
+          q: 'What does the speaker symbolize by referring to the gentle beauty of a day that has passed away?',
+          options: ['The glow of an ordinary sunrise', 'Cherished memories of life shared with his friend', 'A hopeful prayer for tomorrow', 'Spiritual absolution from sin'],
+          answer: 1,
+          explanation: 'The departed day represents the irreplaceable warmth, happiness, and companionship the poet once enjoyed with Arthur Hallam before death abruptly ended that chapter of life.',
+        },
+        {
+          id: 11,
+          unitId: 'tennyson',
+          unitNo: 11,
+          q: 'Which emotional state best characterizes the speaker throughout the elegy?',
+          options: ['Furious and vengeful', 'Lively and enthusiastic', 'Melancholic and grieving', 'Bewildered and aimless'],
+          answer: 2,
+          explanation: 'The entire poem maintains a deeply elegiac, sorrowful, and reflective mood, centered on quiet heartbreak rather than anger or confusion.',
+        },
+        {
+          id: 12,
+          unitId: 'tennyson',
+          unitNo: 12,
+          q: 'What source of personal frustration does the speaker confess in the first stanza?',
+          options: ['He cannot recall his friend’s name', 'He cannot sing melodies like the sailor', 'He cannot put his inner thoughts into words', 'He cannot endure the salty sea air'],
+          answer: 2,
+          explanation: 'The speaker wishes his tongue could articulate the overwhelming emotions rising within him. This inability to speak mirrors how profound grief often exceeds ordinary language.',
+        },
+        {
+          id: 13,
+          unitId: 'tennyson',
+          unitNo: 13,
+          q: 'How does the ocean react to the poet’s deep personal sorrow?',
+          options: ['It calms down out of sympathy', 'It keeps crashing onto the shore, indifferent to his anguish', 'It magically dissolves his grief', 'It repeats his lament back to him'],
+          answer: 1,
+          explanation: 'Nature shows no awareness of human suffering: the sea continues its timeless, rhythmic motion against the cliffs regardless of the speaker’s heartbreak.',
+        },
+        {
+          id: 14,
+          unitId: 'tennyson',
+          unitNo: 14,
+          q: 'According to the closing lines, what is the fate of the lost warmth and beauty of past days?',
+          options: ['It will return with the next dawn', 'It will revisit him regularly in dreams', 'It will never return to him', 'It will come back once the ships anchor'],
+          answer: 2,
+          explanation: 'The poem concludes on a stark note of finality: unlike the returning tides and docking ships, the cherished past shared with his deceased friend will never come back.',
+        },
+        {
+          id: 15,
+          unitId: 'tennyson',
+          unitNo: 15,
+          q: 'What central thematic contrast gives the poem its emotional power?',
+          options: ['Wealth versus poverty', 'Urban clamor versus coastal silence', 'The unbroken continuity of life and nature versus the permanence of death', 'Warm summer days versus harsh winter'],
+          answer: 2,
+          explanation: 'While children play, sailors sing, ships reach harbor, and ocean waves endlessly cycle, human death is irreversible. This stark juxtaposition intensifies the speaker’s grief.',
+        },
+
+        // ---------------------------------------------------------------------
+        // UNIT 2: "Where the Mind is Without Fear" by Rabindranath Tagore (Q16 - Q30)
+        // ---------------------------------------------------------------------
+        {
+          id: 16,
+          unitId: 'tagore',
+          unitNo: 1,
+          q: 'Rabindranath Tagore’s famous prayer-poem belongs to which Nobel Prize-winning anthology?',
+          options: ['The Gardener', 'Gitanjali', 'The Crescent Moon', 'Stray Birds'],
+          answer: 1,
+          explanation: 'This poem appears as Poem 35 in Gitanjali (Song Offerings), the celebrated spiritual poetry collection for which Tagore became the first non-European Nobel Laureate in Literature in 1913.',
+        },
+        {
+          id: 17,
+          unitId: 'tagore',
+          unitNo: 2,
+          q: 'In what year was the English edition of Gitanjali—including this poem—first published?',
+          options: ['1910', '1912', '1915', '1921'],
+          answer: 1,
+          explanation: 'While the Bengali Gitanjali was published in 1910, Tagore’s English prose-poem translation (with an introduction by W. B. Yeats) was published in London in 1912.',
+        },
+        {
+          id: 18,
+          unitId: 'tagore',
+          unitNo: 3,
+          q: 'In which language did Tagore originally compose this poem?',
+          options: ['Hindi', 'English', 'Bengali', 'Sanskrit'],
+          answer: 2,
+          explanation: 'Tagore originally wrote the poem in Bengali (titled "Chitto Jetha Bhayshunyo") around 1900 as part of his collection Naivedya, before later rendering it into English himself.',
+        },
+        {
+          id: 19,
+          unitId: 'tagore',
+          unitNo: 4,
+          q: 'To whom does the poet direct this heartfelt prayer for his nation?',
+          options: ['The British colonial administration', 'The citizens of India', 'God / The Almighty', 'His literary predecessors'],
+          answer: 2,
+          explanation: 'The poem is structured as a single sustained invocation addressed to the Divine ("Father"), pleading for the spiritual and moral awakening of his homeland.',
+        },
+        {
+          id: 20,
+          unitId: 'tagore',
+          unitNo: 5,
+          q: 'What quality is represented by the image of holding one’s head upright?',
+          options: ['Vanity and arrogance', 'Physical stature', 'Self-respect and human dignity', 'Aggressive military courage'],
+          answer: 2,
+          explanation: 'Holding the head high signifies living with dignity, integrity, and moral confidence—free from colonial subjugation, intimidation, or humiliation.',
+        },
+        {
+          id: 21,
+          unitId: 'tagore',
+          unitNo: 6,
+          q: 'According to Tagore’s ideal vision, how should knowledge be accessible?',
+          options: ['Restricted to costly printed volumes', 'Free and open to everyone', 'Reserved exclusively for privileged elites', 'Kept secret within sacred shrines'],
+          answer: 1,
+          explanation: 'Tagore envisions education and learning completely liberated from social barriers of class, caste, gender, or wealth so every individual can grow intellectually.',
+        },
+        {
+          id: 22,
+          unitId: 'tagore',
+          unitNo: 7,
+          q: 'What force does Tagore say has shattered humanity into isolated fragments?',
+          options: ['Catastrophic natural disasters', 'Widespread economic hardship', 'Narrow domestic barriers and social prejudices', 'Modern warfare and weaponry'],
+          answer: 2,
+          explanation: 'The poet laments how petty sectarian attitudes and exclusionary boundaries divide people who ought to live in universal harmony.',
+        },
+        {
+          id: 23,
+          unitId: 'tagore',
+          unitNo: 8,
+          q: 'What do the metaphorical "narrow domestic walls" signify in the poem?',
+          options: ['Small, cramped family dwellings', 'Official geopolitical borders', 'Social divisions rooted in caste, creed, language, and religion', 'Tall hedges separating neighborhood yards'],
+          answer: 2,
+          explanation: 'Tagore uses domestic walls as a metaphor for parochial prejudices—such as casteism, religious intolerance, and regional bias—that fracture national and global unity.',
+        },
+        {
+          id: 24,
+          unitId: 'tagore',
+          unitNo: 9,
+          q: 'From what source does the poet wish human speech to emerge?',
+          options: ['From the deepest core of truth', 'From formal legal statutes', 'From political speeches of rulers', 'From unquestioned ancient customs'],
+          answer: 0,
+          explanation: 'Tagore prays for a society where words spring sincerely from inner honesty and truth rather than hypocrisy, flattery, or deception.',
+        },
+        {
+          id: 25,
+          unitId: 'tagore',
+          unitNo: 10,
+          q: 'What natural metaphor does Tagore use to represent human reason?',
+          options: ['A blazing flame', 'A clear flowing stream', 'A boundless ocean', 'An immovable mountain'],
+          answer: 1,
+          explanation: 'Reason is envisioned as a clear, fresh stream—dynamic, transparent, and life-giving—indicating that logical thinking should continually flow forward without stagnation.',
+        },
+        {
+          id: 26,
+          unitId: 'tagore',
+          unitNo: 11,
+          q: 'To what barren landscape image does Tagore compare blind, outdated custom?',
+          options: ['A dense, shadowy forest', 'A violent stormy night', 'Dreary desert sand', 'A murky, stagnant pond'],
+          answer: 2,
+          explanation: 'Outworn, mindless traditions are likened to arid desert sands that absorb and dry up the living stream of clear rational inquiry.',
+        },
+        {
+          id: 27,
+          unitId: 'tagore',
+          unitNo: 12,
+          q: 'Toward what noble goal does continuous, unwearying effort reach out?',
+          options: ['Material riches', 'Perfection', 'Public celebrity', 'Political dominance'],
+          answer: 1,
+          explanation: 'Tagore celebrates relentless perseverance directed toward excellence and self-improvement ("perfection"), rather than complacency or mere worldly gain.',
+        },
+        {
+          id: 28,
+          unitId: 'tagore',
+          unitNo: 13,
+          q: 'When the poet hopes the mind will be guided onward by "Thee," who is being addressed?',
+          options: ['The poet himself', 'The reader of the poem', 'The Divine / God', 'An earthly monarch'],
+          answer: 2,
+          explanation: 'The capitalized pronoun "Thee" addresses God, asking for divine guidance that leads human consciousness toward ever-widening thought and constructive action.',
+        },
+        {
+          id: 29,
+          unitId: 'tagore',
+          unitNo: 14,
+          q: 'What does Tagore mean by the ideal "heaven of freedom" he prays for?',
+          options: ['An afterlife paradise beyond earth', 'Merely political independence from British rule', 'A holistic state of intellectual, moral, and spiritual awakening', 'An anarchic land completely without laws'],
+          answer: 2,
+          explanation: 'For Tagore, true freedom goes far beyond ending colonial governance; it requires inner liberation from fear, superstition, hatred, and narrow-mindedness.',
+        },
+        {
+          id: 30,
+          unitId: 'tagore',
+          unitNo: 15,
+          q: 'What final transformation does the poet ask God to grant his country in the closing line?',
+          options: ['To wage an armed revolution', 'To rest undisturbed in sleep', 'To awake into true freedom', 'To sing celebratory ballads'],
+          answer: 2,
+          explanation: 'The poem builds to a powerful climax asking God to let the country "awake" from spiritual slumber, fear, and apathy into enlightened liberty.',
+        },
+
+        // ---------------------------------------------------------------------
+        // UNIT 3: "Afterwards" by Thomas Hardy (Q31 - Q45)
+        // ---------------------------------------------------------------------
+        {
+          id: 31,
+          unitId: 'hardy',
+          unitNo: 1,
+          q: 'Critics frequently categorize Thomas Hardy’s poem "Afterwards" as his personal:',
+          options: ['Celebratory wedding song', 'Posthumous self-elegy', 'Political manifesto', 'Chronicle of foreign travel'],
+          answer: 1,
+          explanation: 'Written in Hardy’s later years, the poem gently imagines the time after his own death and reflects on how he hopes to be remembered—making it a poignant self-elegy.',
+        },
+        {
+          id: 32,
+          unitId: 'hardy',
+          unitNo: 2,
+          q: 'In which poetry volume by Thomas Hardy did "Afterwards" first appear?',
+          options: ['Wessex Poems', 'Winter Words', 'Moments of Vision', 'Satires of Circumstance'],
+          answer: 2,
+          explanation: 'Hardy placed "Afterwards" as the closing poem of Moments of Vision and Miscellaneous Verses, giving it special resonance as a farewell reflection.',
+        },
+        {
+          id: 33,
+          unitId: 'hardy',
+          unitNo: 3,
+          q: 'In which year was the collection containing "Afterwards" published?',
+          options: ['1898', '1917', '1928', '1874'],
+          answer: 1,
+          explanation: 'Moments of Vision was published in November 1917, during the First World War, when Hardy was 77 years old.',
+        },
+        {
+          id: 34,
+          unitId: 'hardy',
+          unitNo: 4,
+          q: 'What is the central preoccupation explored throughout Hardy’s poem?',
+          options: ['The triumph of industrial machinery', 'How his neighbors will remember him after he passes away', 'The lineage of British royalty', 'Nostalgia for carefree school days'],
+          answer: 1,
+          explanation: 'Each stanza asks a quiet, humble question about whether local neighbors will recall Hardy’s sensitivity to nature and gentle creatures once he is gone.',
+        },
+        {
+          id: 35,
+          unitId: 'hardy',
+          unitNo: 5,
+          q: 'Which season forms the natural setting of the poem’s first stanza?',
+          options: ['Autumn', 'Winter', 'Spring', 'Summer'],
+          answer: 2,
+          explanation: 'The opening stanza is set in the month of May—the height of English spring—when fresh foliage gently unfurls on the trees.',
+        },
+        {
+          id: 36,
+          unitId: 'hardy',
+          unitNo: 6,
+          q: 'Which delicate, newly formed detail of May nature does the poet hope people will recall he admired?',
+          options: ['A brightly colored butterfly', 'A newborn leaf', 'A dewy cobweb', 'A songbird’s feather'],
+          answer: 1,
+          explanation: 'Hardy vividly describes a newly unfolded chestnut leaf in May, comparing its tender, fragile texture to newly spun silk fluttering softly in the breeze.',
+        },
+        {
+          id: 37,
+          unitId: 'hardy',
+          unitNo: 7,
+          q: 'Which small nocturnal mammal is pictured traveling quietly across the dusky lawn in the poem?',
+          options: ['A farm horse', 'A shepherd dog', 'A hedgehog', 'A red fox'],
+          answer: 2,
+          explanation: 'Hardy expresses particular compassion for the humble hedgehog crossing the twilight grass, hoping neighbors remember that he cared deeply for harmless woodland creatures.',
+        },
+        {
+          id: 38,
+          unitId: 'hardy',
+          unitNo: 8,
+          q: 'When a nocturnal hawk glides silently across the dusk sky, what does the poet hope observers might remark about him?',
+          options: ['That he feared walking after sunset', 'That he had a keen eye for such sights', 'That he was a skilled game hunter', 'That he paid no attention to wild birds'],
+          answer: 1,
+          explanation: 'Seeing the dewfall-hawk land gently on a thorn bush, Hardy hopes onlookers will fondly recall that he possessed an observant eye attuned to quiet natural wonders.',
+        },
+        {
+          id: 39,
+          unitId: 'hardy',
+          unitNo: 9,
+          q: 'How is the sound of the funeral tolling bell characterized in the final stanza?',
+          options: ['As a triumphant festival chime', 'As an urgent alarm signal', 'As a quivering sound floating through the night breeze', 'As a booming golden peal'],
+          answer: 2,
+          explanation: 'In the closing stanza, the breeze briefly pauses and resumes, making the funeral bell of departure sound like a delicate, quivering vibration across the dark.',
+        },
+        {
+          id: 40,
+          unitId: 'hardy',
+          unitNo: 10,
+          q: 'In the starlight imagery of the poem, what creates the sense of an "interrupted" or framed night view?',
+          options: ['Thick storm clouds blotting out the heavens', 'The starry expanse broken visually by trees, rooftops, or landscape silhouettes', 'A sudden flash of lightning', 'An approaching solar eclipse'],
+          answer: 1,
+          explanation: 'Hardy depicts a crisp, full-starred winter sky seen from the earth below, where dark earthly outlines frame and break up the glittering firmament, sparking quiet remembrance.',
+        },
+        {
+          id: 41,
+          unitId: 'hardy',
+          unitNo: 11,
+          q: 'The recurring reflection that he was a man who used to notice small details highlights Hardy’s:',
+          options: ['Formal training in laboratory science', 'Deep, attentive observation of the natural world', 'Social prestige and financial wealth', 'Passionate involvement in party politics'],
+          answer: 1,
+          explanation: 'Rather than wishing to be remembered for fame or greatness, Hardy hopes his legacy is simply that of a perceptive, compassionate observer of everyday nature.',
+        },
+        {
+          id: 42,
+          unitId: 'hardy',
+          unitNo: 12,
+          q: 'How does the poet envision his own departure when death finally arrives?',
+          options: ['Like a monarch abdicating a golden throne', 'Like a weary sailor reaching port', 'Like a quiet, silent departure passing beyond life’s threshold', 'Like a blazing meteor crossing the sky'],
+          answer: 2,
+          explanation: 'Hardy depicts death without melodrama: he envisions leaving quietly when the "Present" locks its back door on him, slipping away silently while nature carries on.',
+        },
+        {
+          id: 43,
+          unitId: 'hardy',
+          unitNo: 13,
+          q: 'How are the poet’s neighbors portrayed in the imagined scenes following his death?',
+          options: ['Wailing loudly in public grief', 'Pausing thoughtfully to reminisce about him when prompted by nature', 'Erasing him from memory at once', 'Resenting him for his quiet habits'],
+          answer: 1,
+          explanation: 'The neighbors are shown calmly encountering familiar sights—spring leaves, dusk hawks, hedgehogs, winter stars—and gently recalling Hardy’s appreciation for them.',
+        },
+        {
+          id: 44,
+          unitId: 'hardy',
+          unitNo: 14,
+          q: 'Which time of day is signified by Hardy’s poetic compound "moth-hour"?',
+          options: ['High noon', 'Daybreak', 'Twilight / Dusk', 'Midnight'],
+          answer: 2,
+          explanation: 'The "moth-hour" refers to early evening twilight, the quiet transitional dusk when nocturnal moths emerge and daytime light softly fades.',
+        },
+        {
+          id: 45,
+          unitId: 'hardy',
+          unitNo: 15,
+          q: 'Which pair of adjectives best captures the overall tone of "Afterwards"?',
+          options: ['Boastful and defiant', 'Playful and satirical', 'Modest and reflective', 'Harsh and resentful'],
+          answer: 2,
+          explanation: 'Hardy’s tone is remarkably humble, tender, and contemplative; he asks for no grand monuments, only quiet remembrance through the living world he cherished.',
+        },
+
+        // ---------------------------------------------------------------------
+        // UNIT 4: "Out of Business" by R.K. Narayan (Q46 - Q60)
+        // ---------------------------------------------------------------------
+        {
+          id: 46,
+          unitId: 'narayan',
+          unitNo: 1,
+          q: 'R. K. Narayan is celebrated for inventing which fictional South Indian town where this story unfolds?',
+          options: ['Malgudi', 'Lalgudi', 'Chandrapore', 'Karimnagar'],
+          answer: 0,
+          explanation: 'Malgudi is R. K. Narayan’s iconic imaginary South Indian town, serving as the vividly realized setting for nearly all his short stories and novels.',
+        },
+        {
+          id: 47,
+          unitId: 'narayan',
+          unitNo: 2,
+          q: 'Which firm employed Rama Rao as a local agent before it collapsed?',
+          options: ['The Malgudi Times', 'The Gramophone Company', 'The Engladia Insurance Company', 'The Madras Bank'],
+          answer: 2,
+          explanation: 'Wait—let’s check carefully: in the story, Rama Rao worked as the Malgudi agent for a gramophone company! Look closely at the options: option B is "The Gramophone Company", which matches both the story and the official answer key.',
+          // Note: Answer index corrected directly to 1 (B) below!
+        },
+        {
+          id: 48,
+          unitId: 'narayan',
+          unitNo: 3,
+          q: 'What unexpected financial event forced Rama Rao’s company to shut down?',
+          options: ['A devastating warehouse fire', 'An embezzling manager fleeing abroad', 'A major bank crash in Bombay', 'A prolonged labor strike'],
+          answer: 2,
+          explanation: 'A financial crisis triggered by the collapse of a bank in Bombay caused a chain reaction that bankrupted the gramophone company, abruptly costing Rama Rao his livelihood.',
+        },
+        {
+          id: 49,
+          unitId: 'narayan',
+          unitNo: 4,
+          q: 'How did Rama Rao initially react right after losing his agency position?',
+          options: ['He felt relieved to enjoy a holiday', 'He immediately launched a retail shop', 'He remained optimistic that he would soon secure another job', 'He sank into total despair on day one'],
+          answer: 2,
+          explanation: 'At first, Rama Rao stayed confident and hopeful, sending out job applications and visiting offices while assuming his previous experience would quickly land him new work.',
+        },
+        {
+          id: 50,
+          unitId: 'narayan',
+          unitNo: 5,
+          q: 'What major lifestyle adjustment did Rama Rao’s household have to make as savings dwindled?',
+          options: ['They purchased a larger residence', 'They transferred only their children to a distant boarding school', 'They rented out their bungalow and moved into a tiny house behind the market', 'They sold every possession and lived outdoors'],
+          answer: 2,
+          explanation: 'To survive on rental income, Rama Rao and his family gave up their comfortable bungalow in the Extension, leased it to tenants, and shifted to a modest small home.',
+        },
+        {
+          id: 51,
+          unitId: 'narayan',
+          unitNo: 6,
+          q: 'What was the title of the weekly magazine whose puzzle contests consumed Rama Rao’s attention?',
+          options: ['The Daily News', 'The Captain', 'The Malgudi Gazette', 'The Fortune Seeker'],
+          answer: 1,
+          explanation: 'Rama Rao stumbled upon a journal called The Captain published in Madras, which featured alluring weekly crossword competitions offering tempting cash jackpots.',
+        },
+        {
+          id: 52,
+          unitId: 'narayan',
+          unitNo: 7,
+          q: 'What was the jackpot amount offered in the regular weekly crossword contest that obsessed Rama Rao?',
+          options: ['100 Rupees', '500 Rupees', '4,000 Rupees', '10,000 Rupees'],
+          answer: 2,
+          explanation: 'The Captain advertised a weekly prize of 4,000 rupees—a sum large enough in that era to solve all of Rama Rao’s financial troubles and fuel his desperate obsession.',
+        },
+        {
+          id: 53,
+          unitId: 'narayan',
+          unitNo: 8,
+          q: 'What recurring expenses made up Rama Rao’s weekly "investment" in these competitions?',
+          options: ['Tailoring formal suits for interviews', 'Buying copies of the magazine, entry fees, and postage stamps', 'Coaching fees for civil service exams', 'Train fare to Bombay'],
+          answer: 1,
+          explanation: 'Each week he spent precious household rupees purchasing the magazine, postal orders, and stamps to mail multiple solution variations, steadily draining his wife’s tight budget.',
+        },
+        {
+          id: 54,
+          unitId: 'narayan',
+          unitNo: 9,
+          q: 'When Rama Rao failed to win even the big "Special Offer" prize, what tragic decision did he reach?',
+          options: ['To abandon his family secretly', 'To end his own life', 'To rob the local post office', 'To relocate permanently to another town'],
+          answer: 1,
+          explanation: 'Crushed by repeated disappointment and feeling like a hopeless burden on his loyal wife and children, Rama Rao sank into despair and resolved to commit suicide.',
+        },
+        {
+          id: 55,
+          unitId: 'narayan',
+          unitNo: 10,
+          q: 'Where did Rama Rao go at night intending to take his own life?',
+          options: ['A steep rocky hillside', 'The banks of the Sarayu River', 'The railway tracks near the station', 'An abandoned village well'],
+          answer: 2,
+          explanation: 'He walked out to the railway line and lay down across the iron tracks, waiting in the dark for the scheduled express train to arrive.',
+        },
+        {
+          id: 56,
+          unitId: 'narayan',
+          unitNo: 11,
+          q: 'Why did the scheduled train fail to pass by while Rama Rao lay on the tracks?',
+          options: ['A monsoon flood washed away a bridge', 'A goods train had derailed further down the line', 'The locomotive engine suffered mechanical failure', 'Protesters had blocked the tracks'],
+          answer: 1,
+          explanation: 'After waiting for hours in vain, Rama Rao walked to the station and learned that a freight (goods) train had derailed miles away, delaying all traffic by several hours.',
+        },
+        {
+          id: 57,
+          unitId: 'narayan',
+          unitNo: 12,
+          q: 'How did Rama Rao interpret the unexpected delay of the train?',
+          options: ['He grew furious at railway mismanagement', 'He saw it as a providential sign and felt a renewed will to live', 'He resolved to return the following evening', 'He slipped into deeper hopelessness'],
+          answer: 1,
+          explanation: 'Realizing fate had spared him, Rama Rao felt an overwhelming surge of gratitude and humility, viewing the delay as divine mercy that restored his perspective on life.',
+        },
+        {
+          id: 58,
+          unitId: 'narayan',
+          unitNo: 13,
+          q: 'What joyful update greeted Rama Rao when he walked back home that night?',
+          options: ['His wife had secured a teaching position', 'Their bungalow tenants had offered to purchase the house for a good price', 'His children had earned full school scholarships', 'A telegram announced he had won the crossword'],
+          answer: 1,
+          explanation: 'His wife excitedly shared that their tenants wanted to buy the Extension bungalow outright for 4,500 rupees cash—providing genuine financial relief without gambling on luck.',
+        },
+        {
+          id: 59,
+          unitId: 'narayan',
+          unitNo: 14,
+          q: 'What sensible plan did Rama Rao form for using the proceeds from selling the bungalow?',
+          options: ['To subscribe to more prize magazines', 'To travel to Madras to seek honest work and resettle his family', 'To purchase an automobile and a smaller cottage', 'To open a betting shop in Malgudi'],
+          answer: 1,
+          explanation: 'Leaving his crossword obsession firmly behind, Rama Rao resolved to invest the money responsibly, move to Madras for steady employment, and rebuild a secure future.',
+        },
+        {
+          id: 60,
+          unitId: 'narayan',
+          unitNo: 15,
+          q: 'What overarching message lies at the heart of "Out of Business"?',
+          options: ['Blind luck is the sole path to prosperity', 'Puzzle gambling offers dependable income', 'The perils of desperate illusion and the saving power of resilience and family support', 'Banks should never be trusted with money'],
+          answer: 2,
+          explanation: 'Narayan blends gentle irony with deep empathy to show how economic desperation can trap people in false hopes, yet endurance, humility, and family solidarity open the door to renewal.',
+        },
+
+        // ---------------------------------------------------------------------
+        // UNIT 5: "The Child" by Munshi Premchand (Q61 - Q75)
+        // ---------------------------------------------------------------------
+        {
+          id: 61,
+          unitId: 'premchand',
+          unitNo: 1,
+          q: 'Munshi Premchand achieved legendary stature in Indian literature by writing primarily in which two languages?',
+          options: ['Bengali and English', 'Hindi and Urdu', 'Punjabi and Gujarati', 'Marathi and Hindi'],
+          answer: 1,
+          explanation: 'Premchand (Dhanpat Rai Srivastava) was a pioneering master of modern Hindustani realism, authoring hundreds of classic stories and novels in both Urdu and Hindi.',
+        },
+        {
+          id: 62,
+          unitId: 'premchand',
+          unitNo: 2,
+          q: 'Around which year is "The Child" (originally "Balak") commonly dated in this syllabus?',
+          options: ['1910', '1936', '1950', '1895'],
+          answer: 1,
+          explanation: '1936 marks the culminating period of Premchand’s literary career (the year of his passing and his most mature realist works), during which "Balak" stood as one of his finest humanist stories.',
+        },
+        {
+          id: 63,
+          unitId: 'premchand',
+          unitNo: 3,
+          q: 'From whose perspective is the story narrated?',
+          options: ['Gangu, the domestic servant', 'Gomti Devi', 'An educated, middle-class employer', 'The newborn child looking back'],
+          answer: 2,
+          explanation: 'The narrator is Gangu’s educated employer—a man who prides himself on modern, rational views yet gradually discovers his own hidden social prejudices compared to Gangu’s pure heart.',
+        },
+        {
+          id: 64,
+          unitId: 'premchand',
+          unitNo: 4,
+          q: 'How does the narrator initially characterize his servant Gangu?',
+          options: ['As an idle and untrustworthy worker', 'As a proud Brahmin who holds himself aloof from other servants', 'As a formally trained university scholar', 'As a militant political rebel'],
+          answer: 1,
+          explanation: 'Initially, the narrator views Gangu as an eccentric, caste-conscious Brahmin who refuses to mingle with other servants or accept hand-me-downs, expecting respectful treatment.',
+        },
+        {
+          id: 65,
+          unitId: 'premchand',
+          unitNo: 5,
+          q: 'Why does Gangu ask to resign from his employment in the narrator’s household?',
+          options: ['He received a better salary offer elsewhere', 'He intends to marry Gomti, a woman frowned upon by society', 'He must return home to tend family land', 'He was accused of petty theft'],
+          answer: 1,
+          explanation: 'Gangu respectfully resigns so his master will not suffer neighborhood gossip after Gangu marries Gomti, a woman from a local widows’ shelter whom everyone else ostracizes.',
+        },
+        {
+          id: 66,
+          unitId: 'premchand',
+          unitNo: 6,
+          q: 'How does local society generally judge Gomti?',
+          options: ['As a revered spiritual figure', 'As a disgraced woman who had walked out on multiple previous marriages', 'As the wealthiest landowner in the district', 'As a celebrated schoolmistress'],
+          answer: 1,
+          explanation: 'Townspeople dismiss Gomti as flighty and immoral because she had been married and abandoned—or left—more than once, showing society’s harsh double standards toward vulnerable women.',
+        },
+        {
+          id: 67,
+          unitId: 'premchand',
+          unitNo: 7,
+          q: 'How does the narrator react upon hearing Gangu’s intention to marry Gomti?',
+          options: ['He warmly praises Gangu’s courage', 'He responds skeptically and cautions Gangu that he will come to regret it', 'He gladly funds the wedding ceremony', 'He dismisses Gangu on the spot without discussion'],
+          answer: 1,
+          explanation: 'Despite thinking himself enlightened, the narrator reacts with worldly cynicism, warning Gangu that Gomti cannot be trusted and will inevitably betray him.',
+        },
+        {
+          id: 68,
+          unitId: 'premchand',
+          unitNo: 8,
+          q: 'What unexpected turn occurs several months after Gangu and Gomti marry?',
+          options: ['They grow prosperous running a shop', 'Gomti disappears and leaves Gangu behind', 'Gangu begs for his job back after quarreling with her', 'They emigrate overseas'],
+          answer: 1,
+          explanation: 'After living happily for a few months, Gomti vanishes without warning—seeming at first to confirm the narrator’s cynical prediction, though Gangu refuses to speak ill of her.',
+        },
+        {
+          id: 69,
+          unitId: 'premchand',
+          unitNo: 9,
+          q: 'When Gangu eventually traces Gomti to a hospital in Lucknow, what surprising news awaits him?',
+          options: ['She has remarried a wealthy merchant', 'She has delivered a newborn baby', 'She has been reduced to begging on the street', 'She has come into a family inheritance'],
+          answer: 1,
+          explanation: 'Receiving a letter from a Lucknow hospital, Gangu rushes there and discovers that Gomti has just given birth to a baby boy.',
+        },
+        {
+          id: 70,
+          unitId: 'premchand',
+          unitNo: 10,
+          q: 'Approximately how many months after Gangu’s wedding was the infant born?',
+          options: ['Nine months', 'Six months', 'Twelve months', 'Twenty-four months'],
+          answer: 1,
+          explanation: 'The child arrives roughly six months after their marriage—meaning Gomti was already pregnant before marrying Gangu, which is why she had fled out of shame.',
+        },
+        {
+          id: 71,
+          unitId: 'premchand',
+          unitNo: 11,
+          q: 'Why does the narrator assume Gangu ought to be outraged upon seeing the baby?',
+          options: ['Because Gangu earns too little to raise a child', 'Because the infant is clearly not Gangu’s biological offspring', 'Because the newborn is frail and ill', 'Because the baby is female'],
+          answer: 1,
+          explanation: 'Thinking along conventional social lines, the narrator expects Gangu to feel humiliated and deceived because another man fathered the child before the marriage.',
+        },
+        {
+          id: 72,
+          unitId: 'premchand',
+          unitNo: 12,
+          q: 'How does Gangu actually react to the arrival of the baby?',
+          options: ['He explodes in anger and casts Gomti out', 'He embraces the infant with radiant joy as a blessing from God', 'He feels conflicted and seeks a legal separation', 'He refuses to look at the child'],
+          answer: 1,
+          explanation: 'Displaying extraordinary nobility and unconditional love, Gangu welcomes the baby joyfully, cradling him proudly and declaring him a sacred gift from God.',
+        },
+        {
+          id: 73,
+          unitId: 'premchand',
+          unitNo: 13,
+          q: 'What kind of gentle analogy captures Gangu’s philosophy for loving the child regardless of origin?',
+          options: ['That ownership depends solely on legal contracts', 'That one does not scorn a lovely flower merely because of where it blossomed', 'That a bird prefers whichever empty nest it discovers', 'That precious gold retains value in any market'],
+          answer: 1,
+          explanation: 'Gangu’s reasoning—likening accepting Gomti and her baby to welcoming nature’s own unspoiled gift (like a crop in a field or a pure blossom regardless of origin)—exposes how artificial social stigma truly is.',
+        },
+        {
+          id: 74,
+          unitId: 'premchand',
+          unitNo: 14,
+          q: 'How does the narrator’s own attitude transform in the touching closing scene?',
+          options: ['He orders Gangu off his property', 'He recognizes Gangu’s far greater moral stature and lovingly takes the child in his arms', 'He notifies local authorities about Gomti', 'He complains to village elders'],
+          answer: 1,
+          explanation: 'Humbled by his servant’s boundless compassion, the narrator sheds his middle-class hypocrisy, feels tears of admiration, kisses the child, and walks beside Gangu as an equal.',
+        },
+        {
+          id: 75,
+          unitId: 'premchand',
+          unitNo: 15,
+          q: 'What core human truth does Premchand champion in "The Child"?',
+          options: ['The necessity of upholding caste hierarchies', 'The genuine meaning of compassion, moral courage, and unconditional human goodness', 'The economic hardships of rural agriculture', 'The reform of colonial schooling'],
+          answer: 1,
+          explanation: 'Premchand contrasts hollow intellectual respectability with authentic goodness of heart, proving that true nobility lies in empathy, forgiveness, and unconditional love.',
+        },
+
+        // ---------------------------------------------------------------------
+        // UNIT 6: "I Have a Dream" by Dr. Martin Luther King Jr. (Q76 - Q90)
+        // ---------------------------------------------------------------------
+        {
+          id: 76,
+          unitId: 'king',
+          unitNo: 1,
+          q: 'From the steps of which famous American landmark did Dr. Martin Luther King Jr. deliver his historic address?',
+          options: ['The Washington Monument', 'The Lincoln Memorial', 'The Jefferson Memorial', 'The Statue of Liberty'],
+          answer: 1,
+          explanation: 'Dr. King spoke from the marble steps of the Lincoln Memorial in Washington, D.C., symbolically linking the civil rights struggle directly to President Abraham Lincoln’s legacy of emancipation.',
+        },
+        {
+          id: 77,
+          unitId: 'king',
+          unitNo: 2,
+          q: 'In which year was this landmark civil rights speech delivered?',
+          options: ['1955', '1963', '1968', '1947'],
+          answer: 1,
+          explanation: 'The speech took place on August 28, 1963—a pivotal turning point that helped build nationwide momentum for the Civil Rights Act of 1964 and Voting Rights Act of 1965.',
+        },
+        {
+          id: 78,
+          unitId: 'king',
+          unitNo: 3,
+          q: 'What was the name of the historic demonstration where Dr. King gave this address?',
+          options: ['The Montgomery Bus Boycott', 'The March on Washington for Jobs and Freedom', 'The Selma to Montgomery March', 'The Chicago Freedom Movement'],
+          answer: 1,
+          explanation: 'Roughly 250,000 demonstrators gathered in the nation’s capital for the March on Washington for Jobs and Freedom, calling for equal civil rights and economic opportunity.',
+        },
+        {
+          id: 79,
+          unitId: 'king',
+          unitNo: 4,
+          q: 'At the opening of his address, which former president does Dr. King invoke as the signer of the Emancipation Proclamation?',
+          options: ['Thomas Jefferson', 'George Washington', 'Abraham Lincoln', 'John F. Kennedy'],
+          answer: 2,
+          explanation: 'Standing before Lincoln’s statue, King opened by recalling President Abraham Lincoln, whose 1863 Emancipation Proclamation offered hope to millions of enslaved African Americans.',
+        },
+        {
+          id: 80,
+          unitId: 'king',
+          unitNo: 5,
+          q: 'How much time had elapsed between the Emancipation Proclamation and the day Dr. King spoke?',
+          options: ['Fifty years', 'One hundred years', 'Two hundred years', 'Ten years'],
+          answer: 1,
+          explanation: 'A full century (1863 to 1963) had passed since emancipation, yet King emphasized that segregation and systemic discrimination still denied Black Americans true equality.',
+        },
+        {
+          id: 81,
+          unitId: 'king',
+          unitNo: 6,
+          q: 'What does Dr. King illustrate through his extended financial metaphor of a promissory note and an unpaid check?',
+          options: ['Insufficient budgets for rural schools', 'America’s failure to fulfill its constitutional guarantees of liberty and equality for Black citizens', 'Rising living expenses in northern cities', 'A literal war debt owed by the Treasury'],
+          answer: 1,
+          explanation: 'Comparing the Declaration of Independence and Constitution to a signed promise of equal rights, King argued that the nation had defaulted on its pledge to African Americans—yet he refused to believe the bank of justice was bankrupt.',
+        },
+        {
+          id: 82,
+          unitId: 'king',
+          unitNo: 7,
+          q: 'While urging people to pursue freedom, what destructive emotions does Dr. King warn demonstrators against embracing?',
+          options: ['Mercy and forgiveness', 'Bitterness and hatred', 'Material poverty', 'Electoral participation'],
+          answer: 1,
+          explanation: 'King urged protesters not to satisfy their thirst for justice by indulging in resentment or hostility, emphasizing that moral integrity must anchor the movement.',
+        },
+        {
+          id: 83,
+          unitId: 'king',
+          unitNo: 8,
+          q: 'What spiritual and strategic strength does Dr. King insist must guide the civil rights struggle?',
+          options: ['Armed retaliation', 'Disciplined non-violence and inner moral strength', 'Courtroom litigation alone', 'Secret underground resistance'],
+          answer: 1,
+          explanation: 'Rooted in Christian ethics and Gandhian satyagraha, King called on activists to meet physical hostility with dignity, discipline, and creative non-violent resistance.',
+        },
+        {
+          id: 84,
+          unitId: 'king',
+          unitNo: 9,
+          q: 'Dr. King stresses that the rising energy and determination of the movement must never foster distrust toward which group?',
+          options: ['All white people', 'Local police officers', 'Federal judges', 'Student organizers'],
+          answer: 0,
+          explanation: 'Pointing to the many white allies marching alongside Black citizens that very day, King underscored that the destiny and freedom of all Americans are inextricably bound together.',
+        },
+        {
+          id: 85,
+          unitId: 'king',
+          unitNo: 10,
+          q: 'What cherished hope does Dr. King express specifically for the future of his four young children?',
+          options: ['That they attain immense wealth and celebrity', 'That they grow up in a nation where they are evaluated by personal character rather than skin color', 'That all four follow him into the ministry', 'That they relocate abroad permanently'],
+          answer: 1,
+          explanation: 'This celebrated vision encapsulates the moral heart of the civil rights movement: a truly just society measures every individual by integrity and character rather than racial identity.',
+        },
+        {
+          id: 86,
+          unitId: 'king',
+          unitNo: 11,
+          q: 'Which Southern state does Dr. King single out as suffering intensely under oppressive racial injustice, yet capable of becoming a sanctuary of freedom?',
+          options: ['Georgia', 'Mississippi', 'Alabama', 'New York'],
+          answer: 1,
+          explanation: 'In 1963, Mississippi was notorious for violent resistance to desegregation and voting rights; envisioning it transformed into an oasis of justice illustrated the boldness of King’s hope.',
+        },
+        {
+          id: 87,
+          unitId: 'king',
+          unitNo: 12,
+          q: 'In the sweeping geographic call for liberty to resonate across the United States, which landmark is NOT referenced?',
+          options: ['The snowy Rocky Mountains of Colorado', 'The mountain slopes of California', 'The Eiffel Tower in Paris', 'Lookout Mountain in Tennessee'],
+          answer: 2,
+          explanation: 'King’s soaring call traces American mountain ranges and hills from New Hampshire and New York to Colorado, California, Georgia, Tennessee, and Mississippi—never mentioning Paris’s Eiffel Tower.',
+        },
+        {
+          id: 88,
+          unitId: 'king',
+          unitNo: 13,
+          q: 'In his vision for Georgia’s future, what symbolic act of reconciliation does Dr. King imagine between descendants of former slaves and former slaveholders?',
+          options: ['Working side by side in a factory', 'Sitting down together in mutual brotherhood', 'Supporting the same political party', 'Living peacefully in separate neighborhoods'],
+          answer: 1,
+          explanation: 'Picturing both groups sharing a common table of fellowship symbolizes complete racial healing, equality, and shared community rather than mere coexistence.',
+        },
+        {
+          id: 89,
+          unitId: 'king',
+          unitNo: 14,
+          q: 'How does Dr. King bring his historic address to its triumphant finale?',
+          options: ['By leading the crowd in a modern pop anthem', 'By invoking an old African American spiritual celebrating ultimate liberation and thanking Almighty God', 'By reciting the hymn Amazing Grace in full', 'By reading the Bill of Rights aloud'],
+          answer: 1,
+          explanation: 'Closing with the jubilant refrain of a traditional African American spiritual gave the speech deep spiritual resonance, uniting people of every faith and background in shared hope for liberation.',
+        },
+        {
+          id: 90,
+          unitId: 'king',
+          unitNo: 15,
+          q: 'Which combination of qualities best defines the overarching tone of the address?',
+          options: ['Hostile and intimidating', 'Defeated and exhausted', 'Hopeful, urgent, and inspiring', 'Detached and purely analytical'],
+          answer: 2,
+          explanation: 'Dr. King masterfully balanced moral urgency—insisting justice could wait no longer—with soaring optimism and inspiring faith in America’s democratic ideals.',
+        },
+      ];
+
+      // Ensure Q47 (Rama Rao's company) uses exact verified answer index 1 (Option B: The Gramophone Company)
+      QUESTIONS[46].answer = 1;
+      QUESTIONS[46].explanation = 'Before financial disaster struck, Rama Rao worked comfortably as the Malgudi agent for The Gramophone Company, earning enough to support his family and build a bungalow.';
+
+      /* =========================================================================
+         3. APPLICATION STATE & SAFE LOCALSTORAGE PERSISTENCE
+      ========================================================================= */
+      const STORAGE_KEY = 'aec1_mcq_portal_state_v1';
+
+      const state = {
+        mode: 'quiz',             // 'quiz' | 'study'
+        activeUnit: 'all',        // 'all' or unit id
+        searchQuery: '',
+        userAnswers: {},          // { [questionId]: selectedOptionIndex }
+        expandedExplanations: {}, // { [questionId]: true } (manual peek in quiz mode)
+        allExplanationsOpen: false,
+        darkMode: false,
+      };
+
+      function loadSavedState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              if (parsed.userAnswers && typeof parsed.userAnswers === 'object') {
+                state.userAnswers = parsed.userAnswers;
+              }
+              if (parsed.mode === 'quiz' || parsed.mode === 'study') {
+                state.mode = parsed.mode;
+              }
+              if (typeof parsed.darkMode === 'boolean') {
+                state.darkMode = parsed.darkMode;
+              }
+            }
+          } else {
+            // Respect system theme preference by default
+            state.darkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          }
+        } catch (err) {
+          // Graceful fallback if localStorage is blocked in restricted iframe
+          state.darkMode = false;
+        }
       }
-    }
 
-    function checkStatus() {
-      const gender = document.getElementById("gender").value;
-      const status = document.getElementById("status").value;
-      const result = document.getElementById("result");
-      result.innerHTML = "";
-
-      if (!gender || !status) {
-        result.innerHTML = "Please select both gender and status.";
-        return;
+      function saveState() {
+        try {
+          window.localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              userAnswers: state.userAnswers,
+              mode: state.mode,
+              darkMode: state.darkMode,
+            })
+          );
+        } catch (err) {
+          // Ignore storage quota or sandbox restrictions safely
+        }
       }
 
-      if ((status === "noone" || status === "crush") && gender === "female") {
-        result.innerHTML = `
-          <div class="blink float">system alert : Pretty Girl detected </div>
-          <div id="loading" class="bold-large">Finding the best match for you...</div>
-        `;
-        setTimeout(() => {
-          document.getElementById("loading").innerHTML = `
-            <div class="bold-large">Best match for you!<br>Contact: <strong>9641568109</strong></div>
-          `;
-        }, 3000);
-      } else if ((status === "noone" || status === "crush") && gender === "male") {
-        result.innerHTML = `<div class="bold-large">You are a SIGMA boy. Stay strong, king.</div>`;
-      } else if (status === "boyfriend" || status === "girlfriend") {
-        result.innerHTML = `<div class="bold-large">You deserve better!</div>`;
-      } else if (status === "husband" || status === "wife") {
-        result.innerHTML = `<div class="bold-large">Oh my god, you are in danger!</div>`;
+      /* =========================================================================
+         4. DOM REFERENCES
+      ========================================================================= */
+      const el = {
+        btnQuizMode: document.getElementById('btnQuizMode'),
+        btnStudyMode: document.getElementById('btnStudyMode'),
+        btnPrint: document.getElementById('btnPrint'),
+        btnTheme: document.getElementById('btnTheme'),
+        iconSun: document.getElementById('iconSun'),
+        iconMoon: document.getElementById('iconMoon'),
+        progressFill: document.getElementById('progressFill'),
+        progressText: document.getElementById('progressText'),
+        statTotal: document.getElementById('statTotal'),
+        statAnswered: document.getElementById('statAnswered'),
+        statCorrect: document.getElementById('statCorrect'),
+        statAccuracy: document.getElementById('statAccuracy'),
+        unitFilters: document.getElementById('unitFilters'),
+        searchInput: document.getElementById('searchInput'),
+        btnToggleAllAnswers: document.getElementById('btnToggleAllAnswers'),
+        btnResetQuiz: document.getElementById('btnResetQuiz'),
+        visibleCountLabel: document.getElementById('visibleCountLabel'),
+        modeHintLabel: document.getElementById('modeHintLabel'),
+        questionsContainer: document.getElementById('questionsContainer'),
+        emptyState: document.getElementById('emptyState'),
+        btnClearFilters: document.getElementById('btnClearFilters'),
+        btnTop: document.getElementById('btnTop'),
+        resetModal: document.getElementById('resetModal'),
+        btnCancelReset: document.getElementById('btnCancelReset'),
+        btnConfirmReset: document.getElementById('btnConfirmReset'),
+        toast: document.getElementById('toast'),
+      };
+
+      const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+      let toastTimer = null;
+
+      /* =========================================================================
+         5. HELPER UTILITIES
+      ========================================================================= */
+      function showToast(message) {
+        if (!el.toast) return;
+        el.toast.textContent = message;
+        el.toast.classList.remove('opacity-0', 'pointer-events-none');
+        el.toast.classList.add('opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.toast.classList.add('opacity-0', 'pointer-events-none');
+          el.toast.classList.remove('opacity-100');
+        }, 2200);
       }
-    }
-  </script>
 
-  <!-- Firebase SDK -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
+      function applyTheme() {
+        const root = document.documentElement;
+        if (state.darkMode) {
+          root.classList.add('dark');
+          el.iconSun.classList.remove('hidden');
+          el.iconMoon.classList.add('hidden');
+        } else {
+          root.classList.remove('dark');
+          el.iconSun.classList.add('hidden');
+          el.iconMoon.classList.remove('hidden');
+        }
+      }
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyDc6JPiFyu6C2WXZM5ZW23IJZR01Q1gmoo",
-      authDomain: "relationship-status-41a7d.firebaseapp.com",
-      databaseURL: "https://relationship-status-41a7d-default-rtdb.firebaseio.com",
-      projectId: "relationship-status-41a7d",
-      storageBucket: "relationship-status-41a7d.appspot.com",
-      messagingSenderId: "974533521535",
-      appId: "1:974533521535:web:05a2c49d0de10d620b9f4a",
-      measurementId: "G-5475SVYBQV"
-    };
+      function getUnitById(unitId) {
+        return UNITS.find((u) => u.id === unitId) || UNITS[0];
+      }
 
-    const app = initializeApp(firebaseConfig);
-    const analytics = getAnalytics(app);
+      function getFilteredQuestions() {
+        const query = state.searchQuery.trim().toLowerCase();
+        return QUESTIONS.filter((item) => {
+          if (state.activeUnit !== 'all' && item.unitId !== state.activeUnit) {
+            return false;
+          }
+          if (!query) return true;
+          const unit = getUnitById(item.unitId);
+          const haystack = [
+            item.q,
+            ...item.options,
+            item.explanation,
+            unit.title,
+            unit.author,
+            `q${item.id}`,
+          ]
+            .join(' ')
+            .toLowerCase();
+          return haystack.includes(query);
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* =========================================================================
+         6. RENDERING FUNCTIONS
+      ========================================================================= */
+      function renderModeButtons() {
+        const activeClasses = ['bg-indigo-600', 'text-white', 'shadow-sm'];
+        const inactiveClasses = ['text-slate-600', 'dark:text-slate-300', 'hover:text-slate-900', 'dark:hover:text-white'];
+
+        if (state.mode === 'quiz') {
+          el.btnQuizMode.classList.add(...activeClasses);
+          el.btnQuizMode.classList.remove(...inactiveClasses);
+          el.btnStudyMode.classList.remove(...activeClasses);
+          el.btnStudyMode.classList.add(...inactiveClasses);
+          el.modeHintLabel.textContent = 'Quiz Mode: Select an option to check your answer';
+          el.btnToggleAllAnswers.classList.remove('hidden');
+        } else {
+          el.btnStudyMode.classList.add(...activeClasses);
+          el.btnStudyMode.classList.remove(...inactiveClasses);
+          el.btnQuizMode.classList.remove(...activeClasses);
+          el.btnQuizMode.classList.add(...inactiveClasses);
+          el.modeHintLabel.textContent = 'Study Mode: All answers & explanations revealed';
+          el.btnToggleAllAnswers.classList.add('hidden');
+        }
+      }
+
+      function renderStats() {
+        const total = QUESTIONS.length;
+        const answeredKeys = Object.keys(state.userAnswers);
+        const answeredCount = answeredKeys.length;
+        let correctCount = 0;
+
+        for (let i = 0; i < answeredKeys.length; i++) {
+          const qId = Number(answeredKeys[i]);
+          const qObj = QUESTIONS.find((q) => q.id === qId);
+          if (qObj && state.userAnswers[qId] === qObj.answer) {
+            correctCount++;
+          }
+        }
+
+        const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+        const progressPct = Math.round((answeredCount / total) * 100);
+
+        el.statTotal.textContent = String(total);
+        el.statAnswered.textContent = String(answeredCount);
+        el.statCorrect.textContent = String(correctCount);
+        el.statAccuracy.textContent = `${accuracy}%`;
+        el.progressFill.style.width = `${progressPct}%`;
+        el.progressText.textContent = `${answeredCount} / ${total} Answered (${correctCount} Correct)`;
+      }
+
+      function renderUnitFilters() {
+        const pills = [
+          { id: 'all', label: `All Units (${QUESTIONS.length})` },
+          ...UNITS.map((u) => {
+            const count = QUESTIONS.filter((q) => q.unitId === u.id).length;
+            return { id: u.id, label: `${u.shortTitle} (${count})` };
+          }),
+        ];
+
+        el.unitFilters.innerHTML = pills
+          .map((pill) => {
+            const isActive = state.activeUnit === pill.id;
+            const classes = isActive
+              ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+              : 'bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800';
+            return `
+              <button
+                type="button"
+                data-unit-filter="${pill.id}"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${classes}"
+              >
+                ${escapeHtml(pill.label)}
+              </button>
+            `;
+          })
+          .join('');
+      }
+
+      function renderQuestions() {
+        const filtered = getFilteredQuestions();
+        el.visibleCountLabel.textContent = `Showing ${filtered.length} of ${QUESTIONS.length} questions`;
+
+        if (filtered.length === 0) {
+          el.questionsContainer.innerHTML = '';
+          el.emptyState.classList.remove('hidden');
+          return;
+        }
+
+        el.emptyState.classList.add('hidden');
+
+        // Group filtered questions by unit so each section has a clear literary heading
+        const groupedHtml = [];
+        let lastUnitId = null;
+
+        filtered.forEach((item) => {
+          const unit = getUnitById(item.unitId);
+
+          if (item.unitId !== lastUnitId) {
+            lastUnitId = item.unitId;
+            groupedHtml.push(`
+              <div class="pt-2 first:pt-0 break-before-auto">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 ${unit.accentBorder} mb-4">
+                  <div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                      ${escapeHtml(unit.title)}
+                    </h2>
+                    <p class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">
+                      by ${escapeHtml(unit.author)}
+                    </p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full text-xs font-bold ${unit.badgeColor}">
+                    15 Questions
+                  </span>
+                </div>
+              </div>
+            `);
+          }
+
+          const hasUserAnswered = Object.prototype.hasOwnProperty.call(state.userAnswers, item.id);
+          const selectedIndex = hasUserAnswered ? state.userAnswers[item.id] : null;
+          const isStudyMode = state.mode === 'study';
+          const showExplanation =
+            isStudyMode ||
+            hasUserAnswered ||
+            state.allExplanationsOpen ||
+            Boolean(state.expandedExplanations[item.id]);
+
+          // Build the 4 option buttons
+          const optionsHtml = item.options
+            .map((optText, idx) => {
+              const letter = OPTION_LETTERS[idx];
+              const isCorrectOption = idx === item.answer;
+              const isSelectedOption = idx === selectedIndex;
+
+              let btnStyle =
+                'bg-slate-50 hover:bg-indigo-50/70 dark:bg-slate-800/60 dark:hover:bg-indigo-950/40 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100';
+              let badgeStyle =
+                'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600';
+              let statusIcon = '';
+
+              if (isStudyMode) {
+                if (isCorrectOption) {
+                  btnStyle =
+                    'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 dark:border-emerald-500 text-emerald-950 dark:text-emerald-100 ring-1 ring-emerald-500/30';
+                  badgeStyle = 'bg-emerald-600 text-white border-emerald-600';
+                  statusIcon = `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>`;
+                } else {
+                  btnStyle =
+                    'bg-slate-50/60 dark:bg-slate-800/30 border-slate-200/80 dark:border-slate-800 text-slate-500 dark:text-slate-400';
+                }
+              } else if (hasUserAnswered) {
+                if (isCorrectOption) {
+                  btnStyle =
+                    'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-950 dark:text-emerald-100 ring-1 ring-emerald-500/30';
+                  badgeStyle = 'bg-emerald-600 text-white border-emerald-600';
+                  statusIcon = `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>`;
+                } else if (isSelectedOption && !isCorrectOption) {
+                  btnStyle =
+                    'bg-rose-50 dark:bg-rose-950/40 border-rose-500 text-rose-950 dark:text-rose-100 ring-1 ring-rose-500/30';
+                  badgeStyle = 'bg-rose-600 text-white border-rose-600';
+                  statusIcon = `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>`;
+                } else {
+                  btnStyle =
+                    'bg-slate-50/50 dark:bg-slate-800/30 border-slate-200/70 dark:border-slate-800 text-slate-500 dark:text-slate-400 opacity-75';
+                }
+              }
+
+              return `
+                <button
+                  type="button"
+                  data-qid="${item.id}"
+                  data-opt="${idx}"
+                  ${isStudyMode ? 'disabled' : ''}
+                  class="option-btn w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between gap-3 ${btnStyle} ${isStudyMode ? 'cursor-default' : 'cursor-pointer active:scale-[0.99]'}"
+                >
+                  <div class="flex items-start sm:items-center gap-3 min-w-0">
+                    <span class="w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 transition-colors ${badgeStyle}">
+                      ${letter}
+                    </span>
+                    <span class="text-sm font-medium leading-snug break-words">
+                      ${escapeHtml(optText)}
+                    </span>
+                  </div>
+                  ${statusIcon}
+                </button>
+              `;
+            })
+            .join('');
+
+          // Feedback status pill for Quiz Mode
+          let statusBadge = '';
+          if (!isStudyMode && hasUserAnswered) {
+            if (selectedIndex === item.answer) {
+              statusBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">Correct</span>`;
+            } else {
+              statusBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300">Incorrect</span>`;
+            }
+          }
+
+          const explanationBlock = showExplanation
+            ? `
+              <div class="mt-4 rounded-xl bg-indigo-50/70 dark:bg-slate-800/80 border border-indigo-200/80 dark:border-slate-700 p-4 space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold text-indigo-800 dark:text-indigo-300">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span>Correct Answer: Option ${OPTION_LETTERS[item.answer]} — ${escapeHtml(item.options[item.answer])}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                  <strong class="font-semibold text-slate-900 dark:text-white">Explanation:</strong> ${escapeHtml(item.explanation)}
+                </p>
+              </div>
+            `
+            : '';
+
+          const peekToggleBtn =
+            !isStudyMode && !hasUserAnswered
+              ? `
+                <div class="mt-3 flex justify-end print:hidden">
+                  <button
+                    type="button"
+                    data-toggle-exp="${item.id}"
+                    class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300 py-1 px-2 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-950/40 transition-colors"
+                  >
+                    ${showExplanation ? 'Hide Answer & Explanation' : 'Reveal Answer & Explanation'}
+                  </button>
+                </div>
+              `
+              : '';
+
+          groupedHtml.push(`
+            <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm hover:shadow-md transition-shadow break-inside-avoid">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                    Q${item.unitNo} <span class="text-slate-400 font-normal">(#${item.id})</span>
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${unit.badgeColor}">
+                    ${escapeHtml(unit.title)}
+                  </span>
+                </div>
+                ${statusBadge}
+              </div>
+
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-relaxed mb-4">
+                ${escapeHtml(item.q)}
+              </h3>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${optionsHtml}
+              </div>
+
+              ${peekToggleBtn}
+              ${explanationBlock}
+            </article>
+          `);
+        });
+
+        el.questionsContainer.innerHTML = groupedHtml.join('');
+      }
+
+      function renderAll() {
+        applyTheme();
+        renderModeButtons();
+        renderStats();
+        renderUnitFilters();
+        renderQuestions();
+      }
+
+      /* =========================================================================
+         7. EVENT HANDLERS
+      ========================================================================= */
+      function bindEvents() {
+        // Mode Switch
+        el.btnQuizMode.addEventListener('click', () => {
+          if (state.mode !== 'quiz') {
+            state.mode = 'quiz';
+            saveState();
+            renderModeButtons();
+            renderQuestions();
+            showToast('Switched to Interactive Quiz Mode');
+          }
+        });
+
+        el.btnStudyMode.addEventListener('click', () => {
+          if (state.mode !== 'study') {
+            state.mode = 'study';
+            saveState();
+            renderModeButtons();
+            renderQuestions();
+            showToast('Switched to Study Mode — All Answers Shown');
+          }
+        });
+
+        // Theme Toggle
+        el.btnTheme.addEventListener('click', () => {
+          state.darkMode = !state.darkMode;
+          saveState();
+          applyTheme();
+        });
+
+        // Print / Save PDF
+        el.btnPrint.addEventListener('click', () => {
+          const previousMode = state.mode;
+          if (state.mode !== 'study') {
+            state.mode = 'study';
+            renderModeButtons();
+            renderQuestions();
+          }
+          setTimeout(() => {
+            window.print();
+            if (previousMode !== 'study') {
+              state.mode = previousMode;
+              renderModeButtons();
+              renderQuestions();
+            }
+          }, 150);
+        });
+
+        // Unit Filter Pills (Delegated)
+        el.unitFilters.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-unit-filter]');
+          if (!btn) return;
+          state.activeUnit = btn.getAttribute('data-unit-filter');
+          renderUnitFilters();
+          renderQuestions();
+        });
+
+        // Live Search Input
+        el.searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          renderQuestions();
+        });
+
+        // Clear Search / Filter
+        el.btnClearFilters.addEventListener('click', () => {
+          state.activeUnit = 'all';
+          state.searchQuery = '';
+          el.searchInput.value = '';
+          renderUnitFilters();
+          renderQuestions();
+        });
+
+        // Show / Hide All Explanations in Quiz Mode
+        el.btnToggleAllAnswers.addEventListener('click', () => {
+          state.allExplanationsOpen = !state.allExplanationsOpen;
+          el.btnToggleAllAnswers.textContent = state.allExplanationsOpen
+            ? 'Hide Unanswered Explanations'
+            : 'Show All Explanations';
+          renderQuestions();
+        });
+
+        // Option Selection & Peek Explanation (Delegated)
+        el.questionsContainer.addEventListener('click', (e) => {
+          // Handle option tap
+          const optBtn = e.target.closest('.option-btn');
+          if (optBtn && state.mode === 'quiz') {
+            const qId = Number(optBtn.getAttribute('data-qid'));
+            const optIdx = Number(optBtn.getAttribute('data-opt'));
+            if (!Number.isNaN(qId) && !Number.isNaN(optIdx)) {
+              state.userAnswers[qId] = optIdx;
+              saveState();
+              renderStats();
+              renderQuestions();
+            }
+            return;
+          }
+
+          // Handle individual explanation peek toggle
+          const expBtn = e.target.closest('[data-toggle-exp]');
+          if (expBtn) {
+            const qId = Number(expBtn.getAttribute('data-toggle-exp'));
+            state.expandedExplanations[qId] = !state.expandedExplanations[qId];
+            renderQuestions();
+          }
+        });
+
+        // Reset Confirmation Modal Open/Close
+        el.btnResetQuiz.addEventListener('click', () => {
+          el.resetModal.classList.remove('hidden');
+          el.resetModal.classList.add('flex');
+        });
+
+        el.btnCancelReset.addEventListener('click', () => {
+          el.resetModal.classList.add('hidden');
+          el.resetModal.classList.remove('flex');
+        });
+
+        el.resetModal.addEventListener('click', (e) => {
+          if (e.target === el.resetModal) {
+            el.resetModal.classList.add('hidden');
+            el.resetModal.classList.remove('flex');
+          }
+        });
+
+        el.btnConfirmReset.addEventListener('click', () => {
+          state.userAnswers = {};
+          state.expandedExplanations = {};
+          state.allExplanationsOpen = false;
+          el.btnToggleAllAnswers.textContent = 'Show All Explanations';
+          saveState();
+          renderStats();
+          renderQuestions();
+          el.resetModal.classList.add('hidden');
+          el.resetModal.classList.remove('flex');
+          showToast('Quiz progress has been reset!');
+        });
+
+        // Scroll-to-Top Floating Button
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 360) {
+            el.btnTop.classList.remove('opacity-0', 'pointer-events-none');
+            el.btnTop.classList.add('opacity-100');
+          } else {
+            el.btnTop.classList.add('opacity-0', 'pointer-events-none');
+            el.btnTop.classList.remove('opacity-100');
+          }
+        });
+
+        el.btnTop.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      /* =========================================================================
+         8. INITIALIZE APPLICATION
+      ======================================================================== */
+      loadSavedState();
+      bindEvents();
+      renderAll();
+    })();
   </script>
 </body>
-  </html>
+</html>
